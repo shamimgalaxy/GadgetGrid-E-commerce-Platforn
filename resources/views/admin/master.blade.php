@@ -75,47 +75,7 @@
             </nav>
         </header>
 
-        <aside class="left-sidebar">
-            <div class="scroll-sidebar">
-                <nav class="sidebar-nav">
-                    <ul id="sidebarnav">
-                        <li>
-                            <a class="waves-effect waves-dark" href="{{ route('dashboard') }}" aria-expanded="false"><i class="icon-speedometer"></i><span class="hide-menu">Dashboard</span></a>
-                        </li>
-                        <li>
-                            <a class="has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false"><i class="ti-layout-grid2"></i><span class="hide-menu">Category</span></a>
-                            <ul aria-expanded="false" class="collapse">
-                                <li><a href="{{ route('category.index') }}">Add Category</a></li>
-                                <li><a href="{{ route('category.manage') }}">Manage Categories</a></li>
-                            </ul>
-                        </li>
-
-                        @foreach ([
-                            ['Sub Category', 'ti-email', ['Add Sub Category', 'Manage Sub Categories']],
-                            ['Brands', 'ti-palette', ['Add Brand', 'Manage Brands']],
-                            ['Units', 'ti-layout-media-right-alt', ['Add Unit', 'Manage Units']],
-                            ['Colors', 'ti-layout-accordion-merged', ['Add Color', 'Manage Colors']],
-                            ['Sizes', 'ti-settings', ['Add Size', 'Manage Sizes']],
-                            ['Products', 'ti-gallery', ['Add Product', 'Manage Products']],
-                            ['Orders', 'ti-files', ['Manage Orders']],
-                            ['Customers', 'ti-pie-chart', ['Manage Customers']],
-                            ['User Management', 'ti-light-bulb', ['Add User', 'Manage Users']],
-                            ['Coupons', 'ti-location-pin', ['Add Coupons', 'Manage Coupons']],
-                            ['Settings', 'ti-align-left', ['Company Settings', 'Tax Settings', 'Shipping Settings']],
-                        ] as [$title, $icon, $links])
-                            <li>
-                                <a class="has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false"><i class="{{ $icon }}"></i><span class="hide-menu">{{ $title }}</span></a>
-                                <ul aria-expanded="false" class="collapse">
-                                    @foreach ($links as $link)
-                                        <li><a href="javascript:void(0)">{{ $link }}</a></li>
-                                    @endforeach
-                                </ul>
-                            </li>
-                        @endforeach
-                    </ul>
-                </nav>
-            </div>
-        </aside>
+        @include('admin.includes.sidebar')
 
         <div class="page-wrapper">
             <div class="container-fluid">

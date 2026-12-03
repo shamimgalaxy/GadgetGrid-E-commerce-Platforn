@@ -9,55 +9,55 @@
                 <hr/>
 
                 <h4 class="text-center text-success">{{ session('message') }}</h4>
-                
-                {{-- Added action, method, and enctype for image uploads --}}
-                <form action="" method="POST" enctype="multipart/form-data" class="form-horizontal p-t-20">
 
-    @csrf
-    
-                
-                   {{-- Essential for security --}}
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('category.new') }}" method="POST" enctype="multipart/form-data" class="form-horizontal p-t-20">
+                    @csrf
 
                     <div class="form-group row">
-                        <label for="exampleInputuname3" class="col-sm-3 control-label">Category Name</label>
+                        <label for="name" class="col-sm-3 control-label">Category Name</label>
                         <div class="col-sm-9">
                             <div class="input-group">
                                 <span class="input-group-text"><i class="ti-user"></i></span>
-                                <input type="text" name="name" value="" class="form-control" id="exampleInputuname3" placeholder="Category Name" required>
-                            </div>
-                        </div>
-                    </div>
-
-                     <div class="form-group row">
-                        <label for="exampleInputuname3" class="col-sm-3 control-label">Category Description</label>
-                        <div class="col-sm-9">
-                            <div class="input-group">
-                                
-                                <textarea type="text" name="description" class="form-control" id="exampleInputuname3" placeholder="Category Description" required></textarea>
+                                <input type="text" name="name" id="name" class="form-control" value="{{ old('name') }}" placeholder="Category Name" required>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label class="form-label col-sm-3 control-label" for="web">Category Image</label>
+                        <label for="description" class="col-sm-3 control-label">Category Description</label>
                         <div class="col-sm-9">
-                            {{-- Added name="image" so you can catch it in the Controller --}}
-                            <input type="file" name="image" id="input-file-now" class="dropify" />
-                            <img src="" width="130" height="100" alt="Category Image">
+                            <textarea name="description" id="description" class="form-control" placeholder="Category Description" required>{{ old('description') }}</textarea>
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label for="inputPassword4" class="col-sm-3 control-label">Publication Status</label>
+                        <label for="image" class="col-sm-3 control-label">Category Image</label>
                         <div class="col-sm-9">
-                            <label class="me-3"><input type="radio" name="status" value="1" > Published </label>
-                            <label><input type="radio" name="status" value="2" > Unpublished </label>
+                            <input type="file" name="image" id="image" class="dropify" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-3 control-label">Publication Status</label>
+                        <div class="col-sm-9">
+                            <label class="me-3"><input type="radio" name="status" value="1" @checked(old('status', '1') == '1')> Published</label>
+                            <label><input type="radio" name="status" value="2" @checked(old('status') == '2')> Unpublished</label>
                         </div>
                     </div>
 
                     <div class="form-group row m-b-0">
                         <div class="offset-sm-3 col-sm-9">
-                            <button type="submit" class="btn btn-success waves-effect waves-light text-white">Edit Category</button>
+                            <button type="submit" class="btn btn-success waves-effect waves-light text-white">Create New Category</button>
                         </div>
                     </div>
                 </form>
@@ -65,4 +65,5 @@
         </div>
     </div>
 </div>
+
 @endsection

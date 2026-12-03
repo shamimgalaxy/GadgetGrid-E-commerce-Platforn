@@ -36,12 +36,12 @@
                             </tr>
                         </thead>
                         <tbody id="categoryTable">
-                            @forelse ($categories ?? [] as $category)
+                            @forelse ($categories as $category)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>
                                         @if ($category->image)
-                                            <img src="{{ asset($category->image) }}" alt="{{ $category->name }}" width="60" height="50">
+                                            <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" width="60" height="50">
                                         @else
                                             <span class="text-muted">No image</span>
                                         @endif
@@ -54,21 +54,16 @@
                                         </span>
                                     </td>
                                     <td class="text-center">
-                                        @if (Route::has('category.edit'))
-                                            <a href="{{ route('category.edit', $category->id) }}" class="btn btn-info btn-sm text-white" title="Edit">
-                                                <i class="ti-pencil"></i>
-                                            </a>
-                                        @endif
-
-                                        @if (Route::has('category.destroy'))
-                                            <form action="{{ route('category.destroy', $category->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this category?')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm text-white" title="Delete">
-                                                    <i class="ti-trash"></i>
-                                                </button>
-                                            </form>
-                                        @endif
+                                        <a href="{{ route('category.edit', $category) }}" class="btn btn-info btn-sm text-white" title="Edit">
+                                            <i class="ti-pencil"></i>
+                                        </a>
+                                        <form action="{{ route('category.destroy', $category) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this category?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm text-white" title="Delete">
+                                                <i class="ti-trash"></i>
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
                             @empty

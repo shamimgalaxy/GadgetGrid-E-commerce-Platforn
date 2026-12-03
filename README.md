@@ -1,134 +1,178 @@
-# GadgetGrid: Gadget E-commerce Platform
+<div align="center">
 
-> A web-based e-commerce application for browsing, comparing and buying gadgets online, with an administrator dashboard for managing products, categories, stock and orders.
+# 🛒 GadgetGrid
 
-**Course:** CSE 346.2, Southeast University
-**Group:** 2
-**Instructor:** _Askek Seum
+### Gadget E-commerce Platform
 
----
+A full-featured Laravel web application for browsing, comparing and buying gadgets and electronics online, with a dedicated administrator panel for managing the store.
 
-## Table of Contents
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Pest](https://img.shields.io/badge/Tested_with-Pest-F28D1A?style=for-the-badge)
 
-1. [Problem Statement](#problem-statement)
-2. [Objectives](#objectives)
-3. [Features](#features)
-4. [Tech Stack](#tech-stack)
-5. [System Architecture](#system-architecture)
-6. [Database Design](#database-design)
-7. [Installation Guide](#installation-guide)
-8. [Project Structure](#project-structure)
-9. [Routes Overview](#routes-overview)
-10. [Testing](#testing)
-11. [Screenshots](#screenshots)
-12. [Development Status](#development-status)
-13. [Future Enhancements](#future-enhancements)
-14. [Team](#team)
+**Course:** CSE 346.2 &nbsp;|&nbsp; **University:** Southeast University &nbsp;|&nbsp; **Group:** 2 &nbsp;|&nbsp; **Instructor:** Askek Seum
+
+</div>
 
 ---
 
-## Problem Statement
+## 📑 Table of Contents
 
-Buying gadgets from small local shops is often slow and unorganized. Customers have no easy way to compare products, check availability, or track their orders, and shop owners rely on manual records for stock and sales.
+1. [Overview](#-overview)
+2. [Problem Statement](#-problem-statement)
+3. [Objectives](#-objectives)
+4. [Key Features](#-key-features)
+5. [Tech Stack](#-tech-stack)
+6. [System Architecture](#-system-architecture)
+7. [Database Design](#-database-design)
+8. [Getting Started](#-getting-started)
+9. [Project Structure](#-project-structure)
+10. [Testing and Code Quality](#-testing-and-code-quality)
+11. [Screenshots](#-screenshots)
+12. [Security](#-security)
+13. [Future Enhancements](#-future-enhancements)
+14. [Team](#-team)
 
-## Objectives
+---
 
-- Give customers a fast, clean way to browse gadgets by category and view full product details.
-- Let customers add items to a cart and place orders online.
-- Give administrators a single dashboard to manage products, categories, stock and orders.
-- Build the system on secure authentication, role-based access and a responsive interface.
+## 🌟 Overview
 
-## Features
+**GadgetGrid** is a gadget-focused online store built on Laravel 13. Customers can explore a product catalog organized by categories and brands, view detailed product pages with variants and specifications, read and write reviews, manage a shopping cart and place orders. Store administrators get a separate panel to manage the catalog and orders.
 
-### Customer side
-- Browse products by category
-- Product detail pages with images, description and price
-- Shopping cart
-- Online order placement
-- User registration, login and profile management
+## ❗ Problem Statement
 
-### Administrator side
-- Product management (create, update, delete)
-- Category management
-- Stock tracking
-- Order management
+Buying gadgets from small local shops is often slow and unorganized. Customers have no easy way to compare products, check availability or track their orders, while shop owners depend on manual records for stock and sales. GadgetGrid replaces this with a single, structured online platform.
 
-### System
-- Secure authentication with email verification
-- Role-based access control
+## 🎯 Objectives
+
+- Give customers a fast, clean way to browse gadgets by category and brand.
+- Present complete product information, including variants, specifications and customer reviews.
+- Let customers add items to a cart, check out and track their orders.
+- Give administrators one panel to manage products, categories, stock and orders.
+- Build everything on secure authentication, validation and a responsive interface.
+
+## ✨ Key Features
+
+### 🧑‍💻 Customer Side
+
+| Feature | Description |
+|---|---|
+| **Product catalog** | Browse gadgets by category and brand |
+| **Product details** | Images, description, price, variants and specifications |
+| **Customer reviews** | Read and submit reviews on products |
+| **Shopping cart** | Add, update and remove items |
+| **Checkout and orders** | Place orders online and view order history |
+| **Accounts** | Registration, login and profile management |
+
+### 🛠️ Administrator Side
+
+| Feature | Description |
+|---|---|
+| **Product management** | Create, update and delete products, variants and specifications |
+| **Category and brand management** | Organize the catalog |
+| **Stock tracking** | Keep inventory up to date |
+| **Order management** | Review and process customer orders |
+
+### ⚙️ System
+
 - Responsive layout for desktop, tablet and mobile
-- Server-side validation and CSRF protection
+- Server-side validation on all forms
+- CSRF protection and secure session handling
+- Automated tests with Pest
 
-## Tech Stack
+## 🧰 Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Backend framework | Laravel 13 (PHP) |
-| Database | MySQL |
-| Frontend | Blade templates, Bootstrap, HTML5, CSS3, JavaScript |
-| Authentication | Laravel authentication scaffolding |
-| Testing | PHPUnit |
-| Dependency management | Composer, NPM |
-| Local environment | XAMPP (Apache, MySQL, PHP) |
-| Version control | Git and GitHub |
+| **Backend** | Laravel 13, PHP 8.3+ |
+| **Database** | MySQL, Eloquent ORM |
+| **Frontend** | Blade templates, Tailwind CSS, Alpine.js, JavaScript |
+| **Authentication** | Laravel Breeze |
+| **Build tool** | Vite |
+| **Testing** | Pest |
+| **Code style** | Laravel Pint |
+| **Dependency management** | Composer, NPM |
+| **Local environment** | XAMPP (Apache, MySQL, PHP) |
+| **Version control** | Git and GitHub |
 
-## System Architecture
+## 🏗️ System Architecture
 
-GadgetGrid follows the **MVC (Model-View-Controller)** pattern:
+GadgetGrid follows the **MVC (Model-View-Controller)** pattern.
 
+```mermaid
+flowchart LR
+    A[Browser] --> B[Routes<br/>web.php]
+    B --> C[Middleware<br/>auth, CSRF]
+    C --> D[Controllers]
+    D --> E[Eloquent Models]
+    E --> F[(MySQL)]
+    D --> G[Blade Views]
+    G --> A
 ```
-Browser  →  Route  →  Controller  →  Model (Eloquent)  →  MySQL
-                          ↓
-                    Blade View  →  HTML response
+
+- **Routes** (`routes/web.php`, `routes/auth.php`) map URLs to controllers.
+- **Controllers** handle requests, validation and business logic.
+- **Models** use Eloquent ORM to read and write the database.
+- **Views** are server-rendered Blade templates.
+
+## 🗄️ Database Design
+
+Simplified entity relationships:
+
+```mermaid
+erDiagram
+    USERS ||--o{ ORDERS : places
+    USERS ||--o{ REVIEWS : writes
+    CATEGORIES ||--o{ PRODUCTS : contains
+    BRANDS ||--o{ PRODUCTS : makes
+    PRODUCTS ||--o{ REVIEWS : receives
+    PRODUCTS ||--o{ ORDER_ITEMS : "appears in"
+    ORDERS ||--o{ ORDER_ITEMS : includes
 ```
 
-- **Routes** (`routes/web.php`) map URLs to controllers.
-- **Controllers** (`GadgetGridController`, `CartController`, `ProfileController`) handle requests and business logic.
-- **Models** use Eloquent ORM to interact with the database.
-- **Views** are Blade templates rendered on the server.
+## 🚀 Getting Started
 
-## Database Design
+### Prerequisites
 
-Core entities:
-
-| Table | Purpose |
-|---|---|
-| `users` | Customers and administrators |
-| `categories` | Product categories |
-| `products` | Gadgets with price, stock and description |
-| `orders` | Orders placed by users |
-| `order_items` | Products and quantities within an order |
-
-> _Add your ER diagram here: `docs/er-diagram.png`_
-
-## Installation Guide
-
-### Requirements
-
-- PHP 8.3 or higher
+- PHP **8.3** or higher
 - Composer
-- MySQL (XAMPP recommended on Windows)
 - Node.js and NPM
+- MySQL (XAMPP recommended on Windows)
 
-### Steps
+### Installation
+
+**1. Clone the repository**
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/shamimgalaxy/GadgetGrid.git
-cd GadgetGrid
-
-# 2. Install PHP dependencies
-composer install
-
-# 3. Install frontend dependencies
-npm install
-
-# 4. Create the environment file and generate the app key
-cp .env.example .env
-php artisan key:generate
+git clone https://github.com/shamimgalaxy/GadgetGrid-E-commerce-Platforn.git
+cd GadgetGrid-E-commerce-Platforn
 ```
 
-Open `.env` and set your database details:
+**2. Create the database**
+
+Open phpMyAdmin and create an empty database named `gadgetgrid`.
+
+**3. Run the one-step setup**
+
+```bash
+composer setup
+```
+
+This installs the PHP and NPM dependencies, creates `.env`, generates the app key, runs the migrations and builds the frontend assets.
+
+> **Manual setup (alternative):**
+> ```bash
+> composer install
+> npm install
+> copy .env.example .env
+> php artisan key:generate
+> ```
+> Then configure the database in `.env` and run `php artisan migrate` and `npm run build`.
+
+**4. Configure the database in `.env`**
 
 ```env
 DB_CONNECTION=mysql
@@ -139,97 +183,93 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Create an empty database named `gadgetgrid` in phpMyAdmin, then:
+Run `php artisan migrate` again if you changed these values after setup.
+
+**5. Start the application**
 
 ```bash
-# 5. Run migrations (and seeders, if available)
-php artisan migrate --seed
-
-# 6. Build frontend assets
-npm run build
-
-# 7. Start the development server
-php artisan serve
+composer dev
 ```
 
-Visit **http://127.0.0.1:8000** in your browser.
+This starts the Laravel server, queue listener and Vite together. Open **http://127.0.0.1:8000** in your browser.
 
-## Project Structure
+To run only the server: `php artisan serve`
+
+## 📁 Project Structure
 
 ```
-GadgetGrid/
-├── app/
-│   ├── Http/Controllers/     # GadgetGridController, CartController, ProfileController
-│   └── Models/               # Eloquent models
-├── database/
-│   ├── migrations/           # Database schema
-│   └── seeders/              # Sample data
-├── resources/
-│   └── views/                # Blade templates (website, auth, dashboard)
-├── routes/
-│   ├── web.php               # Web routes
-│   └── auth.php              # Authentication routes
-├── tests/                    # PHPUnit tests
-└── public/                   # Public assets
+GadgetGrid-E-commerce-Platforn\
+├── app\
+│   ├── Http\Controllers\     Request handling (storefront, cart, reviews, profile)
+│   └── Models\               Eloquent models (Product, Brand, Review, ...)
+├── database\
+│   ├── migrations\           Database schema
+│   └── seeders\              Sample data
+├── resources\
+│   ├── views\                Blade templates (website, auth, dashboard)
+│   ├── css\                  Stylesheets
+│   └── js\                   Frontend scripts
+├── routes\
+│   ├── web.php               Web routes
+│   └── auth.php              Authentication routes
+├── tests\                    Pest tests
+├── docs\screenshots\         README screenshots
+└── public\                   Public assets
 ```
 
-## Routes Overview
+## ✅ Testing and Code Quality
 
-| Method | URI | Name | Description |
-|---|---|---|---|
-| GET | `/` | n/a | Home page |
-| GET | `/category` | `product-category` | Product listing by category |
-| GET | `/detail` | `product-detail` | Product detail page |
-| GET | `/show-cart` | `cart` | Shopping cart |
-| GET | `/dashboard` | `dashboard` | Authenticated dashboard |
-| GET/PATCH/DELETE | `/profile` | `profile.*` | Profile management |
-
-## Testing
-
-Run the automated test suite with PHPUnit:
+Run the test suite:
 
 ```bash
-php artisan test
+composer test
 ```
 
-## Screenshots
+Check and fix code style with Laravel Pint:
 
-> _Add screenshots to a `docs/screenshots/` folder and reference them here._
+```bash
+vendor\bin\pint
+```
+
+## 📸 Screenshots
 
 | Home | Category | Product Detail |
 |---|---|---|
 | ![Home](docs/screenshots/home.png) | ![Category](docs/screenshots/category.png) | ![Detail](docs/screenshots/detail.png) |
 
-## Development Status
+## 🔒 Security
 
-- [x] Project setup (Laravel 13, MySQL, PHPUnit)
-- [x] Authentication and profile management
-- [x] Storefront pages (home, category, product detail)
-- [ ] Shopping cart (in progress)
-- [ ] Checkout and order placement
-- [ ] Administrator dashboard (products, categories, stock, orders)
-- [ ] Final testing and deployment
+- Password hashing and session-based authentication through Laravel Breeze
+- CSRF tokens on every form
+- Server-side validation of all user input
+- Eloquent ORM prevents SQL injection through parameter binding
+- Blade output escaping protects against XSS
 
-## Future Enhancements
+## 🔭 Future Enhancements
 
-- Online payment gateway integration (bKash, Nagad, card payments)
+- Online payment gateway integration (bKash, Nagad, cards)
 - Product search, filters and sorting
 - Product comparison and wishlist
-- Customer reviews and ratings
-- Order tracking and email notifications
+- Email notifications and live order tracking
 - Sales reports and analytics for administrators
+- Deployment to a cloud hosting platform
 
-## Team
+## 👥 Team
 
-| Name | Student ID | Role |
-|---|---|---|
-| Shamim Ahmed | 2023100011001 | Full Stack Developer |
-| Apurba Karmaker | 2024000010114 | _[Role]_ |
-| Hasan Mahmud | 2024000010078 | _[Role]_ |
+**Group 2**, Department of CSE, Southeast University
 
-**University:** Southeast University, Department of CSE
-**Course:** CSE 346.2
+| Name | Student ID |
+|---|---|
+| Shamim Ahmed | 2023100011001 |
+| Apurba Karmaker | 2024000010114 |
+| Hasan Mahmud | 2024000010078 |
+| Md Rihat | 2024000010075 |
+| Md Ishrak Ahmed | 2024100010002 |
 
 ---
 
-_Developed as a course project for CSE 346.2._
+<div align="center">
+
+Developed as a course project for **CSE 346.2**, Southeast University.
+
+</div>

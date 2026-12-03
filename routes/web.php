@@ -17,13 +17,18 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CustomerAuthController;
+use App\Http\Controllers\ReviewController;
 
 // Website (public)
 Route::get('/', [GadgetGridController::class, 'index'])->name('home.index');
 Route::get('/category', [GadgetGridController::class, 'category'])->name('product-category');
 Route::get('/detail', [GadgetGridController::class, 'detail'])->name('product-detail');
 Route::get('/show-cart', [CartController::class, 'index'])->name('show-cart');
+Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
+Route::patch('/cart/update/{product}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/cart/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+Route::post('/review/{product}', [ReviewController::class, 'store'])->middleware('throttle:5,1')->name('review.store');
 
 // Admin
 Route::middleware(['auth', 'verified'])->group(function () {

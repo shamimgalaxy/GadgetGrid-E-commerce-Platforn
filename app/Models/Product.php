@@ -19,4 +19,6 @@ class Product extends Model
     public function colors() { return $this->belongsToMany(Color::class); }
     public function sizes() { return $this->belongsToMany(Size::class); }
     public function images() { return $this->hasMany(ProductImage::class); }
+
+    public function reviews() { return $this->hasMany(Review::class); }
 }

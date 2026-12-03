@@ -12,4 +12,9 @@ class Brand extends Model
     {
         return ['status' => 'integer'];
     }
+
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
 }

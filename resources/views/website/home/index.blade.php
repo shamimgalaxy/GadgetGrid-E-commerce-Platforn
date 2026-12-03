@@ -83,752 +83,265 @@ iPhone 17 Pro Max
 
 
 <section class="featured-categories section">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<div class="section-title">
-<h2>Featured Categories</h2>
-<p>There are many variations of passages of Lorem Ipsum available, but the majority have
-suffered alteration in some form.</p>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-lg-4 col-md-6 col-12">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section-title">
+                    <h2>Featured Categories</h2>
+                    <p>Browse gadgets by category and find what you need.</p>
+                </div>
+            </div>
+        </div>
 
-<div class="single-category">
-<h3 class="heading">TV & Audios</h3>
-<ul>
-<li><a href="product-grids.html">Smart Television</a></li>
-<li><a href="product-grids.html">QLED TV</a></li>
-<li><a href="product-grids.html">Audios</a></li>
-<li><a href="product-grids.html">Headphones</a></li>
-<li><a href="product-grids.html">View All</a></li>
-</ul>
-<div class="images">
-<img src="{{ asset('website/assets/images/featured-categories/fetured-item-1.png') }}" alt="#">
-</div>
-</div>
+        <div class="row">
+            @forelse ($featuredCategories as $category)
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="single-category">
+                        <h3 class="heading">{{ $category->name }}</h3>
+                        <ul>
+                            @foreach ($category->subCategories->take(4) as $subCategory)
+                                <li>
+                                    <a href="{{ route('product-category', ['category' => $category->id, 'sub_category' => $subCategory->id]) }}">{{ $subCategory->name }}</a>
+                                </li>
+                            @endforeach
+                            <li><a href="{{ route('product-category', ['category' => $category->id]) }}">View All</a></li>
+                        </ul>
 
-</div>
-<div class="col-lg-4 col-md-6 col-12">
-
-<div class="single-category">
-<h3 class="heading">Desktop & Laptop</h3>
-<ul>
-<li><a href="product-grids.html">Smart Television</a></li>
-<li><a href="product-grids.html">QLED TV</a></li>
-<li><a href="product-grids.html">Audios</a></li>
-<li><a href="product-grids.html">Headphones</a></li>
-<li><a href="product-grids.html">View All</a></li>
-</ul>
-<div class="images">
-<img src="{{ asset('website/assets/images/featured-categories/fetured-item-2.png') }}" alt="#">
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-6 col-12">
-
-<div class="single-category">
-<h3 class="heading">Cctv Camera</h3>
-<ul>
-<li><a href="product-grids.html">Smart Television</a></li>
-<li><a href="product-grids.html">QLED TV</a></li>
-<li><a href="product-grids.html">Audios</a></li>
-<li><a href="product-grids.html">Headphones</a></li>
-<li><a href="product-grids.html">View All</a></li>
-</ul>
-<div class="images">
-<img src="{{ asset('website/assets/images/featured-categories/fetured-item-3.png') }}" alt="#">
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-6 col-12">
-
-<div class="single-category">
-<h3 class="heading">Dslr Camera</h3>
-<ul>
-<li><a href="product-grids.html">Smart Television</a></li>
-<li><a href="product-grids.html">QLED TV</a></li>
-<li><a href="product-grids.html">Audios</a></li>
-<li><a href="product-grids.html">Headphones</a></li>
-<li><a href="product-grids.html">View All</a></li>
-</ul>
-<div class="images">
-<img src="{{ asset('website/assets/images/featured-categories/fetured-item-4.png') }}" alt="#">
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-6 col-12">
-
-<div class="single-category">
-<h3 class="heading">Smart Phones</h3>
-<ul>
-<li><a href="product-grids.html">Smart Television</a></li>
-<li><a href="product-grids.html">QLED TV</a></li>
-<li><a href="product-grids.html">Audios</a></li>
-<li><a href="product-grids.html">Headphones</a></li>
-<li><a href="product-grids.html">View All</a></li>
-</ul>
-<div class="images">
-<img src="{{ asset('website/assets/images/featured-categories/fetured-item-5.png') }}" alt="#">
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-6 col-12">
-
-<div class="single-category">
-<h3 class="heading">Game Console</h3>
-<ul>
-<li><a href="product-grids.html">Smart Television</a></li>
-<li><a href="product-grids.html">QLED TV</a></li>
-<li><a href="product-grids.html">Audios</a></li>
-<li><a href="product-grids.html">Headphones</a></li>
-<li><a href="product-grids.html">View All</a></li>
-</ul>
-<div class="images">
-<img src="{{ asset('website/assets/images/featured-categories/fetured-item-6.png') }}" alt="#">
-</div>
-</div>
-
-</div>
-</div>
-</div>
+                        @if ($category->image)
+                            <div class="images">
+                                <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" style="width:180px;height:180px;object-fit:contain;">
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="col-12 text-center">
+                    <p>No categories found.</p>
+                </div>
+            @endforelse
+        </div>
+    </div>
 </section>
 
 
 <section class="trending-product section">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<div class="section-title">
-<h2>Trending Product</h2>
-<p>There are many variations of passages of Lorem Ipsum available, but the majority have
-suffered alteration in some form.</p>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-lg-3 col-md-6 col-12">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section-title">
+                    <h2>Trending Product</h2>
+                    <p>Check out the latest gadgets in our store.</p>
+                </div>
+            </div>
+        </div>
 
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-1.jpg') }}" alt="#">
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
- <div class="product-info">
-<span class="category">Watches</span>
-<h4 class="title">
-<a href="product-grids.html">Xiaomi Mi Band 5</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star"></i></li>
-<li><span>4.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$199.00</span>
-</div>
-</div>
-</div>
+        <div class="row">
+            @forelse ($trendingProducts as $product)
+                @php
+                    $hasDiscount = $product->regular_price > $product->selling_price;
+                    $discount = $hasDiscount ? round((($product->regular_price - $product->selling_price) / $product->regular_price) * 100) : 0;
+                @endphp
 
-</div>
-<div class="col-lg-3 col-md-6 col-12">
+                <div class="col-lg-3 col-md-6 col-12">
+                    <div class="single-product">
+                        <div class="product-image">
+                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="width:100%;aspect-ratio:1/1;object-fit:contain;">
 
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-2.jpg') }}" alt="#">
-<span class="sale-tag">-25%</span>
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Speaker</span>
-<h4 class="title">
-<a href="product-grids.html">Big Power Sound Speaker</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$275.00</span>
-<span class="discount-price">$300.00</span>
-</div>
-</div>
-</div>
+                            @if ($discount > 0)
+                                <span class="sale-tag">-{{ $discount }}%</span>
+                            @endif
 
-</div>
-<div class="col-lg-3 col-md-6 col-12">
+                            <div class="button">
+                                <a href="{{ route('product-detail', ['product' => $product->id]) }}" class="btn"><i class="lni lni-eye"></i> View Details</a>
+                            </div>
+                        </div>
 
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-3.jpg') }}" alt="#">
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Camera</span>
-<h4 class="title">
-<a href="product-grids.html">WiFi Security Camera</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$399.00</span>
-</div>
-</div>
-</div>
-
-</div>
-<div class="col-lg-3 col-md-6 col-12">
-
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-4.jpg') }}" alt="#">
-<span class="new-tag">New</span>
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Phones</span>
-<h4 class="title">
-<a href="product-grids.html">iphone 6x plus</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$400.00</span>
-</div>
-</div>
-</div>
-
-</div>
-<div class="col-lg-3 col-md-6 col-12">
-
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-5.jpg') }}" alt="#">
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Headphones</span>
-<h4 class="title">
-<a href="product-grids.html">Wireless Headphones</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$350.00</span>
-</div>
-</div>
-</div>
-
-</div>
-<div class="col-lg-3 col-md-6 col-12">
-
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-6.jpg') }}" alt="#">
-<div class="button">
- <a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Speaker</span>
-<h4 class="title">
-<a href="product-grids.html">Mini Bluetooth Speaker</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star"></i></li>
-<li><span>4.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$70.00</span>
-</div>
-</div>
-</div>
-
-</div>
-<div class="col-lg-3 col-md-6 col-12">
-
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-7.jpg') }}" alt="#">
-<span class="sale-tag">-50%</span>
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Headphones</span>
-<h4 class="title">
-<a href="product-grids.html">PX7 Wireless Headphones</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star"></i></li>
-<li><span>4.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$100.00</span>
-<span class="discount-price">$200.00</span>
-</div>
-</div>
-</div>
-
-</div>
-<div class="col-lg-3 col-md-6 col-12">
-
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-8.jpg') }}" alt="#">
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Laptop</span>
-<h4 class="title">
-<a href="product-grids.html">Apple MacBook Air</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
- <li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$899.00</span>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-</div>
+                        <div class="product-info">
+                            <span class="category">{{ $product->category->name }}</span>
+                            <h4 class="title">
+                                <a href="{{ route('product-detail', ['product' => $product->id]) }}">{{ $product->name }}</a>
+                            </h4>
+                            <div class="price">
+                                <span>৳{{ number_format($product->selling_price, 2) }}</span>
+                                @if ($hasDiscount)
+                                    <span class="discount-price">৳{{ number_format($product->regular_price, 2) }}</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="col-12 text-center">
+                    <p>No products found.</p>
+                </div>
+            @endforelse
+        </div>
+    </div>
 </section>
 
 
+@if ($bannerProducts->isNotEmpty())
 <section class="banner section">
-<div class="container">
-<div class="row">
-<div class="col-lg-6 col-md-6 col-12">
-<div class="single-banner" style="background-image:url('{{ asset('website/assets/images/banner/banner-1-bg.jpg') }}')">
-<div class="content">
-<h2>Smart Watch 2.0</h2>
-<p>Space Gray Aluminum Case with <br>Black/Volt Real Sport Band </p>
-<div class="button">
-<a href="product-grids.html" class="btn">View Details</a>
-</div>
-</div>
-</div>
-</div>
-<div class="col-lg-6 col-md-6 col-12">
-<div class="single-banner custom-responsive-margin" style="background-image:url('{{ asset('website/assets/images/banner/banner-2-bg.jpg') }}')">
-<div class="content">
-<h2>Smart Headphone</h2>
-<p>Lorem ipsum dolor sit amet, <br>eiusmod tempor
-incididunt ut labore.</p>
-<div class="button">
-<a href="product-grids.html" class="btn">Shop Now</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+    <div class="container">
+        <div class="row">
+            @foreach ($bannerProducts as $product)
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="single-banner {{ $loop->first ? '' : 'custom-responsive-margin' }}"
+                         style="background-image:url('{{ asset('website/assets/images/banner/banner-' . $loop->iteration . '-bg.jpg') }}')">
+                        <div class="content">
+                            <h2>{{ \Illuminate\Support\Str::limit($product->name, 30) }}</h2>
+                            <p>{{ \Illuminate\Support\Str::limit($product->short_description, 70) }}</p>
+                            <div class="button">
+                                <a href="{{ route('product-detail', ['product' => $product->id]) }}" class="btn">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
 </section>
+@endif
 
+
+@if ($offerProducts->isNotEmpty())
+@php
+    $mainOffer = $offerProducts->first();
+    $gridOffers = $offerProducts->slice(1, 3);
+    $bannerOffer = $offerProducts->get(4);
+    $discountOf = fn ($p) => round((($p->regular_price - $p->selling_price) / $p->regular_price) * 100);
+@endphp
 
 <section class="special-offer section">
-<div class="container">
-<div class="row">
-<div class="col-12">
-<div class="section-title">
-<h2>Special Offer</h2>
-<p>There are many variations of passages of Lorem Ipsum available, but the majority have
-suffered alteration in some form.</p>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-lg-8 col-md-12 col-12">
-<div class="row">
-<div class="col-lg-4 col-md-4 col-12">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section-title">
+                    <h2>Special Offer</h2>
+                    <p>Our best discounts on gadgets right now.</p>
+                </div>
+            </div>
+        </div>
 
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-3.jpg') }}" alt="#">
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to
-Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Camera</span>
-<h4 class="title">
-<a href="product-grids.html">WiFi Security Camera</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$399.00</span>
-</div>
-</div>
-</div>
+        <div class="row">
+            @if ($gridOffers->isNotEmpty())
+            <div class="col-lg-8 col-md-12 col-12">
+                <div class="row">
+                    @foreach ($gridOffers as $product)
+                        <div class="col-lg-4 col-md-4 col-12">
+                            <div class="single-product">
+                                <div class="product-image">
+                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="width:100%;aspect-ratio:1/1;object-fit:contain;">
+                                    <span class="sale-tag">-{{ $discountOf($product) }}%</span>
+                                    <div class="button">
+                                        <a href="{{ route('product-detail', ['product' => $product->id]) }}" class="btn"><i class="lni lni-eye"></i> View Details</a>
+                                    </div>
+                                </div>
+                                <div class="product-info">
+                                    <span class="category">{{ $product->category->name }}</span>
+                                    <h4 class="title">
+                                        <a href="{{ route('product-detail', ['product' => $product->id]) }}">{{ $product->name }}</a>
+                                    </h4>
+                                    <div class="price">
+                                        <span>৳{{ number_format($product->selling_price, 2) }}</span>
+                                        <span class="discount-price">৳{{ number_format($product->regular_price, 2) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
 
-</div>
-<div class="col-lg-4 col-md-4 col-12">
+                @if ($bannerOffer)
+                    <div class="single-banner right" style="background-image:url('{{ asset('website/assets/images/banner/banner-3-bg.jpg') }}');margin-top:30px;">
+                        <div class="content">
+                            <h2>{{ \Illuminate\Support\Str::limit($bannerOffer->name, 30) }}</h2>
+                            <p>{{ \Illuminate\Support\Str::limit($bannerOffer->short_description, 70) }}</p>
+                            <div class="price">
+                                <span>৳{{ number_format($bannerOffer->selling_price, 2) }}</span>
+                            </div>
+                            <div class="button">
+                                <a href="{{ route('product-detail', ['product' => $bannerOffer->id]) }}" class="btn">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            </div>
+            @endif
 
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-8.jpg') }}" alt="#">
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to
-Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Laptop</span>
-<h4 class="title">
-<a href="product-grids.html">Apple MacBook Air</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$899.00</span>
-</div>
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-4 col-12">
-
-<div class="single-product">
-<div class="product-image">
-<img src="{{ asset('website/assets/images/products/product-6.jpg') }}" alt="#">
-<div class="button">
-<a href="product-details.html" class="btn"><i class="lni lni-cart"></i> Add to
-Cart</a>
-</div>
-</div>
-<div class="product-info">
-<span class="category">Speaker</span>
-<h4 class="title">
-<a href="product-grids.html">Bluetooth Speaker</a>
-</h4>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star"></i></li>
-<li><span>4.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$70.00</span>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="single-banner right" style="background-image:url('{{ asset('website/assets/images/banner/banner-3-bg.jpg') }}');margin-top: 30px;">
-<div class="content">
-<h2>Samsung Notebook 9 </h2>
-<p>Lorem ipsum dolor sit amet, <br>eiusmod tempor
-incididunt ut labore.</p>
-<div class="price">
-<span>$590.00</span>
-</div>
-<div class="button">
-<a href="product-grids.html" class="btn">Shop Now</a>
-</div>
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-12 col-12">
-<div class="offer-content">
-<div class="image">
-<img src="{{ asset('website/assets/images/offer/offer-image.jpg') }}" alt="#">
-<span class="sale-tag">-50%</span>
-</div>
-<div class="text">
-<h2><a href="product-grids.html">Bluetooth Headphone</a></h2>
-<ul class="review">
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><i class="lni lni-star-filled"></i></li>
-<li><span>5.0 Review(s)</span></li>
-</ul>
-<div class="price">
-<span>$200.00</span>
-<span class="discount-price">$400.00</span>
-</div>
-<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry incididunt ut
-eiusmod tempor labores.</p>
-</div>
-<div class="box-head">
-<div class="box">
-<h1 id="days">000</h1>
-<h2 id="daystxt">Days</h2>
-</div>
-<div class="box">
-<h1 id="hours">00</h1>
-<h2 id="hourstxt">Hours</h2>
-</div>
-<div class="box">
-<h1 id="minutes">00</h1>
-<h2 id="minutestxt">Minutes</h2>
-</div>
-<div class="box">
-<h1 id="seconds">00</h1>
-<h2 id="secondstxt">Secondes</h2>
-</div>
-</div>
-<div style="background: rgb(204, 24, 24);" class="alert">
-<h1 style="padding: 50px 80px;color: white;">We are sorry, Event ended ! </h1>
-</div>
-</div>
-</div>
-</div>
-</div>
+            <div class="col-lg-4 col-md-12 col-12">
+                <div class="offer-content">
+                    <div class="image">
+                        <img src="{{ asset('storage/' . $mainOffer->image) }}" alt="{{ $mainOffer->name }}" style="width:100%;aspect-ratio:1/1;object-fit:contain;">
+                        <span class="sale-tag">-{{ $discountOf($mainOffer) }}%</span>
+                    </div>
+                    <div class="text">
+                        <h2><a href="{{ route('product-detail', ['product' => $mainOffer->id]) }}">{{ $mainOffer->name }}</a></h2>
+                        <div class="price">
+                            <span>৳{{ number_format($mainOffer->selling_price, 2) }}</span>
+                            <span class="discount-price">৳{{ number_format($mainOffer->regular_price, 2) }}</span>
+                        </div>
+                        <p>{{ \Illuminate\Support\Str::limit($mainOffer->short_description, 120) }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
+@endif
 
 
 <section class="home-product-list section">
-<div class="container">
-<div class="row">
-<div class="col-lg-4 col-md-4 col-12 custom-responsive-margin">
-<h4 class="list-title">Best Sellers</h4>
+    <div class="container">
+        <div class="row">
+            @foreach (['Best Deals' => $bestDeals, 'New Arrivals' => $newArrivals, 'Budget Picks' => $budgetProducts] as $title => $items)
+                <div class="col-lg-4 col-md-4 col-12 {{ $loop->last ? '' : 'custom-responsive-margin' }}">
+                    <h4 class="list-title">{{ $title }}</h4>
 
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/01.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">GoPro Hero4 Silver</a>
-</h3>
-<span>$287.99</span>
-</div>
-</div>
-
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/02.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">Puro Sound Labs BT2200</a>
-</h3>
-<span>$95.00</span>
-</div>
-</div>
-
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/03.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">HP OfficeJet Pro 8710</a>
-</h3>
-<span>$120.00</span>
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-4 col-12 custom-responsive-margin">
-<h4 class="list-title">New Arrivals</h4>
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/04.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">iPhone X 256 GB Space Gray</a>
-</h3>
-<span>$1150.00</span>
-</div>
-</div>
-
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/05.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">Canon EOS M50 Mirrorless Camera</a>
-</h3>
-<span>$950.00</span>
-</div>
-</div>
-
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/06.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">Microsoft Xbox One S</a>
-</h3>
-<span>$298.00</span>
-</div>
-</div>
-
-</div>
-<div class="col-lg-4 col-md-4 col-12">
-<h4 class="list-title">Top Rated</h4>
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/07.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">Samsung Gear 360 VR Camera</a>
-</h3>
-<span>$68.00</span>
-</div>
-</div>
-
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/08.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">Samsung Galaxy S9+ 64 GB</a>
-</h3>
-<span>$840.00</span>
-</div>
-</div>
-
-
-<div class="single-list">
-<div class="list-image">
-<a href="product-grids.html"><img src="{{ asset('website/assets/images/home-product-list/09.jpg') }}" alt="#"></a>
-</div>
-<div class="list-info">
-<h3>
-<a href="product-grids.html">Zeus Bluetooth Headphones</a>
-</h3>
-<span>$28.00</span>
-</div>
-</div>
-
-</div>
-</div>
-</div>
+                    @forelse ($items as $product)
+                        <div class="single-list">
+                            <div class="list-image">
+                                <a href="{{ route('product-detail', ['product' => $product->id]) }}">
+                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="width:100px;height:100px;object-fit:contain;">
+                                </a>
+                            </div>
+                            <div class="list-info">
+                                <h3>
+                                    <a href="{{ route('product-detail', ['product' => $product->id]) }}">{{ $product->name }}</a>
+                                </h3>
+                                <span>৳{{ number_format($product->selling_price, 2) }}</span>
+                            </div>
+                        </div>
+                    @empty
+                        <p>No products found.</p>
+                    @endforelse
+                </div>
+            @endforeach
+        </div>
+    </div>
 </section>
 
 
+@if ($brands->isNotEmpty())
 <div class="brands">
-<div class="container">
-<div class="row">
-<div class="col-lg-6 offset-lg-3 col-md-12 col-12">
-<h2 class="title">Popular Brands</h2>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3 col-md-12 col-12">
+                <h2 class="title">Popular Brands</h2>
+            </div>
+        </div>
+        <div class="brands-logo-wrapper">
+            <div class="brands-logo-carousel d-flex align-items-center justify-content-between">
+                @foreach ($brands as $brand)
+                    <div class="brand-logo">
+                        <img src="{{ asset('storage/' . $brand->image) }}" alt="{{ $brand->name }}" title="{{ $brand->name }}" style="width:120px;height:60px;object-fit:contain;">
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
 </div>
-</div>
-<div class="brands-logo-wrapper">
-<div class="brands-logo-carousel d-flex align-items-center justify-content-between">
-<div class="brand-logo">
-<img src="{{ asset('website/assets/images/brands/01.png') }}" alt="#">
-</div>
-<div class="brand-logo">
-<img src="{{ asset('website/assets/images/brands/02.png') }}" alt="#">
-</div>
-<div class="brand-logo">
-<img src="{{ asset('website/assets/images/brands/03.png') }}" alt="#">
-</div>
-<div class="brand-logo">
-<img src="{{ asset('website/assets/images/brands/04.png') }}" alt="#">
-</div>
-<div class="brand-logo">
-<img src="{{ asset('website/assets/images/brands/05.png') }}" alt="#">
-</div>
-<div class="brand-logo">
-<img src="{{ asset('website/assets/images/brands/06.png') }}" alt="#">
-</div>
-<div class="brand-logo">
-<img src="{{ asset('website/assets/images/brands/03.png') }}" alt="#">
-</div>
-<div class="brand-logo">
- <img src="{{ asset('website/assets/images/brands/04.png') }}" alt="#">
-</div>
-</div>
-</div>
-</div>
-</div>
+@endif
 
 
 <section class="blog-section section">

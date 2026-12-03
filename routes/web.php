@@ -19,7 +19,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CustomerAuthController;
 
 // Website (public)
-Route::get('/', [GadgetGridController::class, 'index']);
+Route::get('/', [GadgetGridController::class, 'index'])->name('home.index');
 Route::get('/category', [GadgetGridController::class, 'category'])->name('product-category');
 Route::get('/detail', [GadgetGridController::class, 'detail'])->name('product-detail');
 Route::get('/show-cart', [CartController::class, 'index'])->name('show-cart');

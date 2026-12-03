@@ -119,9 +119,9 @@ class ProductController extends Controller
             'colors.*'          => ['exists:colors,id'],
             'sizes'             => ['nullable', 'array'],
             'sizes.*'           => ['exists:sizes,id'],
-            'image'             => [$product ? 'nullable' : 'required', 'image', 'max:2048'],
+            'image'             => [$product ? 'nullable' : 'required', 'image', 'max:10048'],
             'gallery'           => ['nullable', 'array', 'max:6'],
-            'gallery.*'         => ['image', 'max:2048'],
+            'gallery.*'         => ['image', 'max:10048'],
             'status'            => ['required', 'in:1,2'],
         ]);
     }

@@ -41,29 +41,16 @@
 
                         <div class="single-widget">
                             <h3>All Categories</h3>
-                            <ul class="list">
-                                <li>
-                                    <a href="product-grids.html">Computers & Accessories </a><span>(1138)</span>
-                                </li>
-                                <li>
-                                    <a href="product-grids.html">Smartphones & Tablets</a><span>(2356)</span>
-                                </li>
-                                <li>
-                                    <a href="product-grids.html">TV, Video & Audio</a><span>(420)</span>
-                                </li>
-                                <li>
-                                    <a href="product-grids.html">Cameras, Photo & Video</a><span>(874)</span>
-                                </li>
-                                <li>
-                                    <a href="product-grids.html">Headphones</a><span>(1239)</span>
-                                </li>
-                                <li>
-                                    <a href="product-grids.html">Wearable Electronics</a><span>(340)</span>
-                                </li>
-                                <li>
-                                    <a href="product-grids.html">Printers & Ink</a><span>(512)</span>
-                                </li>
-                            </ul>
+                           <ul class="list">
+    @forelse ($categories as $category)
+        <li>
+            <a href="{{ route('product-category', ['category' => $category->id]) }}">{{ $category->name }}</a>
+            <span>({{ $category->products_count }})</span>
+        </li>
+    @empty
+        <li>No categories found.</li>
+    @endforelse
+</ul>
                         </div>
 
 

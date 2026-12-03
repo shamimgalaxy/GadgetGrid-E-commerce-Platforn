@@ -47,7 +47,7 @@
                 <div class="col-lg-4 col-md-4 col-12">
                     <div class="top-middle">
                         <ul class="useful-links">
-                            <li><a href="index.html">Home</a></li>
+                            <li><a href="{{ route('home.index') }}">Home</a></li>
                             <li><a href="about-us.html">About Us</a></li>
                             <li><a href="contact.html">Contact Us</a></li>
                         </ul>
@@ -97,7 +97,7 @@
             <div class="row align-items-center">
                 <div class="col-lg-3 col-md-3 col-7">
 
-                    <a class="navbar-brand" href="index.html">
+                    <a class="navbar-brand" href="{{ route('home.index') }}">
                         <img src="{{ asset('website/assets/images/logo/logos.png') }}" alt="Logo">
                     </a>
 
@@ -213,31 +213,29 @@
                     <div class="mega-category-menu">
                         <span class="cat-button"><i class="lni lni-menu"></i>All Categories</span>
                         <ul class="sub-category">
-                            <li><a href="product-grids.html">Electronics <i class="lni lni-chevron-right"></i></a>
-                                <ul class="inner-sub-category">
-                                    <li><a href="product-grids.html">Digital Cameras</a></li>
-                                    <li><a href="product-grids.html">Camcorders</a></li>
-                                    <li><a href="product-grids.html">Camera Drones</a></li>
-                                    <li><a href="product-grids.html">Smart Watches</a></li>
-                                    <li><a href="product-grids.html">Headphones</a></li>
-                                    <li><a href="product-grids.html">MP3 Players</a></li>
-                                    <li><a href="product-grids.html">Microphones</a></li>
-                                    <li><a href="product-grids.html">Chargers</a></li>
-                                    <li><a href="product-grids.html">Batteries</a></li>
-                                    <li><a href="product-grids.html">Cables & Adapters</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="{{ route('product-category') }}">accessories</a></li>
-                            <li><a href="product-grids.html">Televisions</a></li>
-                            <li><a href="product-grids.html">best selling</a></li>
-                            <li><a href="product-grids.html">top 100 offer</a></li>
-                            <li><a href="product-grids.html">sunglass</a></li>
-                            <li><a href="product-grids.html">watch</a></li>
-                            <li><a href="product-grids.html">man’s product</a></li>
-                            <li><a href="product-grids.html">Home Audio & Theater</a></li>
-                            <li><a href="product-grids.html">Computers & Tablets </a></li>
-                            <li><a href="product-grids.html">Video Games </a></li>
-                            <li><a href="product-grids.html">Home Appliances </a></li>
+                            @forelse ($menuCategories as $category)
+                                <li>
+                                    <a href="{{ route('product-category', ['category' => $category->id]) }}">
+                                        {{ $category->name }}
+                                        @if ($category->subCategories->isNotEmpty())
+                                            <i class="lni lni-chevron-right"></i>
+                                        @endif
+                                    </a>
+
+                                    @if ($category->subCategories->isNotEmpty())
+                                        <ul class="inner-sub-category">
+                                            @foreach ($category->subCategories as $subCategory)
+                                                <li>
+                                                    <a
+                                                        href="{{ route('product-category', ['category' => $category->id, 'sub_category' => $subCategory->id]) }}">{{ $subCategory->name }}</a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </li>
+                            @empty
+                                <li><a href="javascript:void(0)">No categories found</a></li>
+                            @endforelse
                         </ul>
                     </div>
 
@@ -263,7 +261,8 @@
                                         <li class="nav-item"><a href="about-us.html">About Us</a></li>
                                         <li class="nav-item"><a href="faq.html">Faq</a></li>
                                         @auth('customer')
-                                            <li class="nav-item"><a href="{{ route('account.dashboard') }}">My Account</a></li>
+                                            <li class="nav-item"><a href="{{ route('account.dashboard') }}">My Account</a>
+                                            </li>
                                         @else
                                             <li class="nav-item"><a href="{{ route('account.login') }}">Sign In</a></li>
                                             <li class="nav-item"><a href="{{ route('account.register') }}">Register</a></li>

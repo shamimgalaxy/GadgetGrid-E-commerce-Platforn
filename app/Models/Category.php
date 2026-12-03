@@ -3,20 +3,26 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
-    protected $fillable = [
-        'name',
-        'description',
-        'image',
-        'status',
-    ];
+    protected $fillable = ['name', 'description', 'image', 'status'];
 
     protected function casts(): array
     {
-        return [
-            'status' => 'integer',
-        ];
+        return ['status' => 'integer'];
     }
+
+    public function subCategories(): HasMany
+    {
+        return $this->hasMany(SubCategory::class);
+    }
+
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    
 }

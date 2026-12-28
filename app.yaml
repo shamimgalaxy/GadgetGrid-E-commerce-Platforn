@@ -1,0 +1,9 @@
+kind: wasmer.io/App.v0
+name: gadgetgrid
+owner: shamimgalaxy
+capabilities:
+  database:
+    engine: mysql
+volumes:
+  - name: uploads
+    mount: /app/public/storage

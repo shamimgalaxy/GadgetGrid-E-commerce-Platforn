@@ -71,6 +71,13 @@
                 </li>
 
                 <li>
+    <a class="waves-effect waves-dark" href="{{ route('banner.index') }}">
+        <i class="ti-image"></i>
+        <span class="hide-menu">Banners</span>
+    </a>
+</li>
+
+                <li>
                     <a class="waves-effect waves-dark" href="{{ route('customer.manage') }}" aria-expanded="false"><i
                             class="ti-id-badge"></i><span class="hide-menu">Customers</span></a>
                 </li>

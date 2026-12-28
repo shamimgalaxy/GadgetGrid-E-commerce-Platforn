@@ -19,6 +19,7 @@ use App\Http\Controllers\SubCategoryController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BannerController;
 
 // Website (public)
 Route::get('/', [GadgetGridController::class, 'index'])->name('home.index');
@@ -162,6 +163,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::put('/update/{product}', 'update')->name('update');
             Route::delete('/delete/{product}', 'destroy')->name('destroy');
         });
+
+        Route::resource('banner', BannerController::class)->except(['create', 'show']);
 
     // Admin User
     Route::controller(UserController::class)

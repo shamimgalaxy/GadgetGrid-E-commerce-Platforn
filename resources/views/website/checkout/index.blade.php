@@ -184,7 +184,7 @@
                     </div>
 
                     <div id="online-options" class="ms-4 mt-2">
-                      @foreach (['bkash' => 'bKash', 'mobile' => 'Nagad and other mobile banking', 'card' => 'Visa, Mastercard, Amex'] as $value => $label)
+                      @foreach (['bkash' => 'bKash', 'mobile' => 'Nagad and other mobile banking', 'card' => 'Visa, Mastercard, Amex', 'net' => 'Net Banking'] as $value => $label)
                         <div class="form-check mb-1">
                           <input class="form-check-input" type="radio" name="method" id="method-{{ $value }}"
                             value="{{ $value }}" @checked(old('method', 'bkash') === $value)>

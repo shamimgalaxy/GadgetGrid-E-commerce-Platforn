@@ -17,11 +17,12 @@ class CheckoutController extends Controller
     private const DISCOUNT_RATE = 0.05; // keep the same as CartController
 
     // Choices on our payment page => SSLCommerz multi_card_name values
-    private const PAYMENT_METHODS = [
-        'bkash'  => 'bkash',
-        'mobile' => 'mobilebank',
-        'card'   => 'visacard,mastercard,amexcard',
-    ];
+   private const PAYMENT_METHODS = [
+    'bkash'  => 'bkash',
+    'mobile' => 'mobilebank',
+    'card'   => 'visacard,mastercard,amexcard',
+    'net'    => 'internetbank',
+];
 
     public function index()
     {

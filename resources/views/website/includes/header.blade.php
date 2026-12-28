@@ -138,66 +138,73 @@
                                 <span>(+100) 123 456 7890</span>
                             </h3>
                         </div>
-                        <div class="navbar-cart">
-                            <div class="wishlist">
-                                <a href="javascript:void(0)">
-                                    <i class="lni lni-heart"></i>
-                                    <span class="total-items">0</span>
-                                </a>
-                            </div>
-                            <div class="cart-items">
-                                <a href="javascript:void(0)" class="main-btn">
-                                    <i class="lni lni-cart"></i>
-                                    <span class="total-items">2</span>
-                                </a>
+                       @php
+    $headerItems = collect($headerCart['items'] ?? []);
+    $headerCount = $headerItems->sum('quantity');
+    $headerTotal = $headerCart['total'] ?? 0;
+@endphp
 
-                                <div class="shopping-item">
-                                    <div class="dropdown-cart-header">
-                                        <span>2 Items</span>
-                                        <a href="cart.html">View Cart</a>
-                                    </div>
-                                    <ul class="shopping-list">
-                                        <li>
-                                            <a href="javascript:void(0)" class="remove" title="Remove this item"><i
-                                                    class="lni lni-close"></i></a>
-                                            <div class="cart-img-head">
-                                                <a class="cart-img" href="product-details.html"><img
-                                                        src="{{ asset('website/assets/images/header/cart-items/item1.jpg') }}"
-                                                        alt="#"></a>
-                                            </div>
-                                            <div class="content">
-                                                <h4><a href="product-details.html">
-                                                        Apple Watch Series 6</a></h4>
-                                                <p class="quantity">1x - <span class="amount">$99.00</span></p>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <a href="javascript:void(0)" class="remove" title="Remove this item"><i
-                                                    class="lni lni-close"></i></a>
-                                            <div class="cart-img-head">
-                                                <a class="cart-img" href="product-details.html"><img
-                                                        src="{{ asset('website/assets/images/header/cart-items/item2.jpg') }}"
-                                                        alt="#"></a>
-                                            </div>
-                                            <div class="content">
-                                                <h4><a href="product-details.html">Wi-Fi Smart Camera</a></h4>
-                                                <p class="quantity">1x - <span class="amount">$35.00</span></p>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                    <div class="bottom">
-                                        <div class="total">
-                                            <span>Total</span>
-                                            <span class="total-amount">$134.00</span>
-                                        </div>
-                                        <div class="button">
-                                            <a href="checkout.html" class="btn animate">Checkout</a>
-                                        </div>
-                                    </div>
-                                </div>
+<div class="navbar-cart">
+    <div class="wishlist">
+        <a href="javascript:void(0)">
+            <i class="lni lni-heart"></i>
+            <span class="total-items">0</span>
+        </a>
+    </div>
 
-                            </div>
+    <div class="cart-items">
+        <a href="{{ route('show-cart') }}" class="main-btn">
+            <i class="lni lni-cart"></i>
+            <span class="total-items">{{ $headerCount }}</span>
+        </a>
+
+        <div class="shopping-item">
+            <div class="dropdown-cart-header">
+                <span>{{ $headerCount }} {{ \Illuminate\Support\Str::plural('Item', $headerCount) }}</span>
+                <a href="{{ route('show-cart') }}">View Cart</a>
+            </div>
+
+            <ul class="shopping-list">
+                @forelse ($headerItems as $item)
+                    <li>
+                        <form action="{{ route('cart.remove', $item['product']) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="remove border-0 bg-transparent p-0" title="Remove this item">
+                                <i class="lni lni-close"></i>
+                            </button>
+                        </form>
+                        <div class="cart-img-head">
+                            <a class="cart-img" href="{{ route('show-cart') }}">
+                                <img src="{{ asset($item['product']->image) }}" alt="{{ $item['product']->name }}">
+                            </a>
                         </div>
+                        <div class="content">
+                            <h4><a href="{{ route('show-cart') }}">{{ $item['product']->name }}</a></h4>
+                            <p class="quantity">{{ $item['quantity'] }}x -
+                                <span class="amount">${{ number_format($item['subtotal'], 2) }}</span>
+                            </p>
+                        </div>
+                    </li>
+                @empty
+                    <li class="text-center">Your cart is empty.</li>
+                @endforelse
+            </ul>
+
+            @if ($headerItems->isNotEmpty())
+                <div class="bottom">
+                    <div class="total">
+                        <span>Total</span>
+                        <span class="total-amount">${{ number_format($headerTotal, 2) }}</span>
+                    </div>
+                    <div class="button">
+                        <a href="{{ route('checkout') }}" class="btn animate">Checkout</a>
+                    </div>
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
                     </div>
                 </div>
             </div>

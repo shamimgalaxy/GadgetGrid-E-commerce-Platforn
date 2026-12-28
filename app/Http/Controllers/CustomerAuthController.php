@@ -219,6 +219,7 @@ class CustomerAuthController extends Controller
 
         // Do not invalidate the whole session: an admin may be logged in in the same browser.
         $request->session()->regenerateToken();
+        $request->session()->forget('cart');
 
         return redirect()->route('account.login');
     }

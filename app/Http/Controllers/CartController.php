@@ -7,47 +7,44 @@ use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
+    private const DISCOUNT_RATE = 0.05; // 5% off the regular price
+
     public function index()
     {
-        $cart = session('cart', []);
+        $cart = session('cart', []); // [product_id => quantity]
+        $products = Product::whereIn('id', array_keys($cart))->get();
 
-        $items = Product::where('status', 1)
-            ->whereIn('id', array_keys($cart))
-            ->get()
-            ->map(function ($product) use ($cart) {
-                $product->quantity = min($cart[$product->id], $product->stock);
-                $product->subtotal = $product->quantity * $product->selling_price;
+        $items = $products->map(function ($product) use ($cart) {
+            $quantity = $cart[$product->id];
+            $regular = $product->regular_price ?: $product->selling_price;
+            $subtotal = $regular * $quantity;
+            $discount = round($subtotal * self::DISCOUNT_RATE, 2);
 
-                return $product;
-            });
+            return compact('product', 'quantity', 'subtotal', 'discount');
+        });
 
-        $total = $items->sum('subtotal');
+        $subtotal = $items->sum('subtotal');
+        $discount = $items->sum('discount');
+        $total = $subtotal - $discount;
 
-        // Keep your existing cart view name here
-        return view('website.cart.index', compact('items', 'total'));
+        return view('website.cart.index', compact('items', 'subtotal', 'discount', 'total'));
     }
 
     public function add(Request $request, Product $product)
     {
-        abort_unless($product->status == 1, 404);
+        $data = $request->validate(['quantity' => 'nullable|integer|min:1|max:5']);
 
-        $data = $request->validate(['quantity' => ['nullable', 'integer', 'min:1']]);
         $cart = session('cart', []);
-        $quantity = ($cart[$product->id] ?? 0) + ($data['quantity'] ?? 1);
-
-        if ($quantity > $product->stock) {
-            return back()->with('error', 'Not enough stock for ' . $product->name . '.');
-        }
-
-        $cart[$product->id] = $quantity;
+        $cart[$product->id] = min(($cart[$product->id] ?? 0) + (int) ($data['quantity'] ?? 1), 5);
         session(['cart' => $cart]);
 
-        return redirect()->route('show-cart')->with('message', 'Product added to cart.');
+        return redirect()->route('show-cart')->with('success', 'Product added to cart.');
     }
 
     public function update(Request $request, Product $product)
     {
-        $data = $request->validate(['quantity' => ['required', 'integer', 'min:1', 'max:' . $product->stock]]);
+        $data = $request->validate(['quantity' => 'required|integer|min:1|max:5']);
+
         $cart = session('cart', []);
 
         if (isset($cart[$product->id])) {
@@ -55,13 +52,15 @@ class CartController extends Controller
             session(['cart' => $cart]);
         }
 
-        return back()->with('message', 'Cart updated.');
+        return back()->with('success', 'Cart updated.');
     }
 
     public function remove(Product $product)
     {
-        session()->forget('cart.' . $product->id);
+        $cart = session('cart', []);
+        unset($cart[$product->id]);
+        session(['cart' => $cart]);
 
-        return back()->with('message', 'Product removed.');
+        return back()->with('success', 'Product removed.');
     }
 }

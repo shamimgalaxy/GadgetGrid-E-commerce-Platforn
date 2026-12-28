@@ -1,23 +1,24 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ColorController;
+use App\Http\Controllers\CustomerAuthController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GadgetGridController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\SizeController;
 use App\Http\Controllers\SubCategoryController;
 use App\Http\Controllers\UnitController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ColorController;
-use App\Http\Controllers\SizeController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\AccountController;
-use App\Http\Controllers\CustomerAuthController;
-use App\Http\Controllers\ReviewController;
+use Illuminate\Support\Facades\Route;
 
 // Website (public)
 Route::get('/', [GadgetGridController::class, 'index'])->name('home.index');
@@ -27,8 +28,44 @@ Route::get('/show-cart', [CartController::class, 'index'])->name('show-cart');
 Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
 Route::patch('/cart/update/{product}', [CartController::class, 'update'])->name('cart.update');
 Route::delete('/cart/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
-Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+Route::middleware('auth:customer')->group(function () {
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
+    Route::get('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete');
+    Route::get('/checkout/payment/{order}', [CheckoutController::class, 'payment'])->name('checkout.payment');
+    Route::post('/checkout/payment/{order}', [CheckoutController::class, 'pay'])->middleware('throttle:10,1')->name('checkout.pay');
+});
 Route::post('/review/{product}', [ReviewController::class, 'store'])->middleware('throttle:5,1')->name('review.store');
+
+// Payment gateway callbacks (public)
+// No session or CSRF here, so the gateway's POST can't replace the customer's login and cart.
+Route::prefix('payment')->name('payment.')->withoutMiddleware('web')->group(function () {
+    Route::post('/success', [PaymentController::class, 'success'])->name('success');
+    Route::post('/fail', [PaymentController::class, 'fail'])->name('fail');
+    Route::post('/cancel', [PaymentController::class, 'cancel'])->name('cancel');
+    Route::post('/ipn', [PaymentController::class, 'ipn'])->name('ipn');
+});
+
+// Payment result page (protected by the signed URL from PaymentController)
+Route::get('/checkout/result/{order}', [CheckoutController::class, 'result'])->middleware('signed')->name('checkout.result');
+
+// Customer account (storefront)
+Route::prefix('account')->name('account.')->group(function () {
+    Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [CustomerAuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
+
+    Route::get('/register', [CustomerAuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [CustomerAuthController::class, 'register'])->middleware('throttle:10,1')->name('register.submit');
+
+    Route::get('/otp/verify', [CustomerAuthController::class, 'showVerify'])->name('otp.form');
+    Route::post('/otp/verify', [CustomerAuthController::class, 'verifyOtp'])->middleware('throttle:10,1')->name('otp.verify');
+    Route::post('/otp/resend', [CustomerAuthController::class, 'resendOtp'])->middleware('throttle:10,1')->name('otp.resend');
+
+    Route::middleware('auth:customer')->group(function () {
+        Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
+        Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('logout');
+    });
+});
 
 // Admin
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -73,6 +110,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::put('/update/{brand}', 'update')->name('update');
             Route::delete('/delete/{brand}', 'destroy')->name('destroy');
         });
+
     // Unit
     Route::controller(UnitController::class)
         ->prefix('unit')
@@ -98,6 +136,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::put('/update/{color}', 'update')->name('update');
             Route::delete('/delete/{color}', 'destroy')->name('destroy');
         });
+
     // Size
     Route::controller(SizeController::class)
         ->prefix('size')
@@ -111,6 +150,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/delete/{size}', 'destroy')->name('destroy');
         });
 
+    // Product
     Route::controller(ProductController::class)
         ->prefix('product')
         ->name('product.')
@@ -136,24 +176,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/delete/{user}', 'destroy')->name('destroy');
         });
 
-    // Customer account (storefront)
-    Route::prefix('account')->name('account.')->group(function () {
-        Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('login');
-        Route::post('/login', [CustomerAuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
-
-        Route::get('/register', [CustomerAuthController::class, 'showRegister'])->name('register');
-        Route::post('/register', [CustomerAuthController::class, 'register'])->middleware('throttle:10,1')->name('register.submit');
-
-        Route::get('/otp/verify', [CustomerAuthController::class, 'showVerify'])->name('otp.form');
-        Route::post('/otp/verify', [CustomerAuthController::class, 'verifyOtp'])->middleware('throttle:10,1')->name('otp.verify');
-        Route::post('/otp/resend', [CustomerAuthController::class, 'resendOtp'])->middleware('throttle:10,1')->name('otp.resend');
-
-        Route::middleware('auth:customer')->group(function () {
-            Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
-            Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('logout');
-        });
-    });
-    // Customer
+    // Customer management (admin)
     Route::controller(CustomerController::class)
         ->prefix('customer')
         ->name('customer.')

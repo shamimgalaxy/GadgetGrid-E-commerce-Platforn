@@ -41,7 +41,7 @@
                                         <h3><span>{{ $slide->price_label }}</span> {{ $slide->price }}</h3>
                                     @endif
                                     <div class="button">
-                                        <a href="{{ url($slide->link ?? '/') }}" class="btn">Shop Now</a>
+                                        <a href="{{ route('product-category') }}" class="btn">Shop Now</a>
                                     </div>
                                 </div>
                             </div>

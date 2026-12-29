@@ -1,4 +1,4 @@
-@extends('website.home.master');
+@extends('website.home.master')
 
 @section('title')
     Online Shopping in Bangladesh
@@ -165,9 +165,10 @@
                                     <span class="sale-tag">-{{ $discount }}%</span>
                                 @endif
 
-                                <div class="button">
+                                <div class="button product-actions">
                                     <a href="{{ route('product-detail', ['product' => $product->id]) }}" class="btn"><i
-                                            class="lni lni-eye"></i> View Details</a>
+                                            class="lni lni-eye"></i> Details</a>
+                                    @include('website.partials.add-to-cart')
                                 </div>
                             </div>
 
@@ -207,9 +208,10 @@
                                 <div class="content">
                                     <h2>{{ \Illuminate\Support\Str::limit($product->name, 30) }}</h2>
                                     <p>{{ \Illuminate\Support\Str::limit($product->short_description, 70) }}</p>
-                                    <div class="button">
+                                    <div class="button product-actions" style="justify-content:flex-start;">
                                         <a href="{{ route('product-detail', ['product' => $product->id]) }}" class="btn">View
                                             Details</a>
+                                        @include('website.partials.add-to-cart')
                                     </div>
                                 </div>
                             </div>
@@ -251,9 +253,10 @@
                                                 <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
                                                     style="width:100%;aspect-ratio:1/1;object-fit:contain;">
                                                 <span class="sale-tag">-{{ $discountOf($product) }}%</span>
-                                                <div class="button">
+                                                <div class="button product-actions">
                                                     <a href="{{ route('product-detail', ['product' => $product->id]) }}" class="btn"><i
-                                                            class="lni lni-eye"></i> View Details</a>
+                                                            class="lni lni-eye"></i> Details</a>
+                                                    @include('website.partials.add-to-cart')
                                                 </div>
                                             </div>
                                             <div class="product-info">
@@ -281,9 +284,9 @@
                                         <div class="price">
                                             <span>৳{{ number_format($bannerOffer->selling_price, 2) }}</span>
                                         </div>
-                                        <div class="button">
-                                            <a href="{{ route('product-detail', ['product' => $bannerOffer->id]) }}" class="btn">Shop
-                                                Now</a>
+                                        <div class="button product-actions" style="justify-content:flex-end;">
+                                            <a href="{{ route('product-detail', ['product' => $bannerOffer->id]) }}" class="btn">Details</a>
+                                            @include('website.partials.add-to-cart', ['product' => $bannerOffer])
                                         </div>
                                     </div>
                                 </div>
@@ -307,6 +310,10 @@
                                     <span class="discount-price">৳{{ number_format($mainOffer->regular_price, 2) }}</span>
                                 </div>
                                 <p>{{ \Illuminate\Support\Str::limit($mainOffer->short_description, 120) }}</p>
+                                <div class="button product-actions">
+                                    <a href="{{ route('product-detail', ['product' => $mainOffer->id]) }}" class="btn">Details</a>
+                                    @include('website.partials.add-to-cart', ['product' => $mainOffer])
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -337,6 +344,9 @@
                                             href="{{ route('product-detail', ['product' => $product->id]) }}">{{ $product->name }}</a>
                                     </h3>
                                     <span>৳{{ number_format($product->selling_price, 2) }}</span>
+                                    <div class="button">
+                                        @include('website.partials.add-to-cart')
+                                    </div>
                                 </div>
                             </div>
                         @empty

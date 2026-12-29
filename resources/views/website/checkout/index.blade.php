@@ -213,21 +213,21 @@
                 <div class="sub-total-price">
                   <div class="total-price">
                     <p class="value">Subtotal:</p>
-                    <p class="price">${{ number_format($subtotal, 2) }}</p>
+                    <p class="price">৳{{ number_format($subtotal, 2) }}</p>
                   </div>
                   <div class="total-price shipping">
                     <p class="value">Shipping:</p>
-                    <p class="price">{{ $shipping > 0 ? '$' . number_format($shipping, 2) : 'Free' }}</p>
+                    <p class="price">৳{{ number_format($shipping, 2) }}</p>
                   </div>
                   <div class="total-price discount">
                     <p class="value">You Save:</p>
-                    <p class="price">${{ number_format($discount, 2) }}</p>
+                    <p class="price">৳{{ number_format($discount, 2) }}</p>
                   </div>
                 </div>
                 <div class="total-payable">
                   <div class="payable-price">
                     <p class="value">Total Payable:</p>
-                    <p class="price">${{ number_format($total, 2) }}</p>
+                    <p class="price">৳{{ number_format($total, 2) }}</p>
                   </div>
                 </div>
                 <div class="price-table-btn button">

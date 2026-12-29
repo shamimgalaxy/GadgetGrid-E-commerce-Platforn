@@ -68,8 +68,8 @@ Route::prefix('account')->name('account.')->group(function () {
     });
 });
 
-// Admin
-Route::middleware(['auth', 'verified'])->group(function () {
+// Admin (web guard only, customers cannot enter)
+Route::middleware(['auth:web', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Category
@@ -164,7 +164,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/delete/{product}', 'destroy')->name('destroy');
         });
 
-        Route::resource('banner', BannerController::class)->except(['create', 'show']);
+    Route::resource('banner', BannerController::class)->except(['create', 'show']);
 
     // Admin User
     Route::controller(UserController::class)
@@ -190,8 +190,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });
 });
 
-// Profile
-Route::middleware('auth')->group(function () {
+// Admin profile
+Route::middleware('auth:web')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

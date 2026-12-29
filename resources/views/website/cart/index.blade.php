@@ -158,10 +158,10 @@
                 <div class="col-lg-4 col-md-6 col-12">
                   <div class="right">
                     <ul>
-                      <li>Cart Subtotal<span>${{ number_format($subtotal, 2) }}</span></li>
+                      <li>Cart Subtotal<span>৳{{ number_format($subtotal, 2) }}</span></li>
                       <li>Shipping<span>Free</span></li>
-                      <li>You Save<span>${{ number_format($discount, 2) }}</span></li>
-                      <li class="last">You Pay<span>${{ number_format($total, 2) }}</span></li>
+                      <li>You Save<span>৳{{ number_format($discount, 2) }}</span></li>
+                      <li class="last">You Pay<span>৳{{ number_format($total, 2) }}</span></li>
                     </ul>
                     <div class="button">
                       <a href="{{ route('checkout') }}" class="btn">Checkout</a>

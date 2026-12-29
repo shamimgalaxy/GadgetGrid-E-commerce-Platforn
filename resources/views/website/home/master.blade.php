@@ -6,6 +6,7 @@
     <title>GadgetGrid - @yield('title')</title>
    @include('website.includes.styles')
 </head>
+
 <body>
     @include('website.includes.header')
     @yield('body')
@@ -14,5 +15,6 @@
         <i class="lni lni-chevron-up"></i>
     </a>
     @include('website.includes.script')
+    @include('website.includes.cart-script')
 </body>
 </html>

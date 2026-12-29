@@ -201,4 +201,8 @@ Route::get('/search', [\App\View\Components\HeaderSearch::class, 'results'])->na
 Route::get('/search/suggest', [\App\View\Components\HeaderSearch::class, 'suggest'])
     ->middleware('throttle:90,1')->name('search.suggest');
 
+
+Route::view('/about-us', 'website.about')->name('about');
+Route::view('/faq', 'website.faq')->name('faq');
+
 require __DIR__ . '/auth.php';

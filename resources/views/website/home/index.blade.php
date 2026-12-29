@@ -80,7 +80,7 @@
                                         <p>{{ $promo->description }}</p>
                                     @endif
                                     <div class="button">
-                                        <a class="btn" href="{{ url($promo->link ?? '/') }}">Shop Now</a>
+                                         <a href="{{ route('product-category') }}" class="btn">Shop Now</a>
                                     </div>
                                 </div>
                             </div>

@@ -1,6 +1,5 @@
-<form action="{{ route('cart.add', $product->id) }}" method="POST" class="add-cart-form">
+<form action="{{ route('cart.add', $product) }}" method="POST" class="add-cart-form">
     @csrf
-    <input type="hidden" name="qty" value="1">
     <button type="submit" class="btn"><i class="lni lni-cart"></i> Add to Cart</button>
 </form>
 

@@ -38,6 +38,10 @@ class CartController extends Controller
         $cart[$product->id] = min(($cart[$product->id] ?? 0) + (int) ($data['quantity'] ?? 1), 5);
         session(['cart' => $cart]);
 
+        if ($request->expectsJson()) {
+            return response()->noContent(); // the script updates the header
+        }
+
         return redirect()->route('show-cart')->with('success', 'Product added to cart.');
     }
 

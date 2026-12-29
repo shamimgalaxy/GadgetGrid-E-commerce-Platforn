@@ -197,4 +197,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/search', [\App\View\Components\HeaderSearch::class, 'results'])->name('search.index');
+Route::get('/search/suggest', [\App\View\Components\HeaderSearch::class, 'suggest'])
+    ->middleware('throttle:90,1')->name('search.suggest');
+
 require __DIR__ . '/auth.php';

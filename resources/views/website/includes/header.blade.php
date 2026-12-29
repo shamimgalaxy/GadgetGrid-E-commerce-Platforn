@@ -104,7 +104,7 @@
                 </div>
                 <div class="col-lg-5 col-md-7 d-xs-none">
 
-                   <x-header-search />
+                    <x-header-search />
 
                 </div>
                 <div class="col-lg-4 col-md-2 col-5">
@@ -115,73 +115,141 @@
                                 <span>(+100) 123 456 7890</span>
                             </h3>
                         </div>
-                       @php
-    $headerItems = collect($headerCart['items'] ?? []);
-    $headerCount = $headerItems->sum('quantity');
-    $headerTotal = $headerCart['total'] ?? 0;
-@endphp
+                        @php
+                            $headerItems = collect($headerCart['items'] ?? []);
+                            $headerCount = $headerItems->sum('quantity');
+                            $headerTotal = $headerCart['total'] ?? 0;
+                        @endphp
 
-<div class="navbar-cart">
-    <div class="wishlist">
-        <a href="javascript:void(0)">
-            <i class="lni lni-heart"></i>
-            <span class="total-items">0</span>
-        </a>
-    </div>
+                        <div class="navbar-cart">
+                            <div class="wishlist">
+                                <a href="javascript:void(0)">
+                                    <i class="lni lni-heart"></i>
+                                    <span class="total-items">0</span>
+                                </a>
+                            </div>
 
-    <div class="cart-items">
-        <a href="{{ route('show-cart') }}" class="main-btn">
-            <i class="lni lni-cart"></i>
-            <span class="total-items">{{ $headerCount }}</span>
-        </a>
+                            <div class="cart-items header-cart">
+                                <a href="{{ route('show-cart') }}" class="main-btn header-cart-toggle"
+                                    aria-expanded="false">
+                                    <i class="lni lni-cart"></i>
+                                    <span class="total-items">{{ $headerCount }}</span>
+                                </a>
+                                <span class="header-cart-amount">৳{{ number_format($headerTotal, 2) }}</span>
 
-        <div class="shopping-item">
-            <div class="dropdown-cart-header">
-                <span>{{ $headerCount }} {{ \Illuminate\Support\Str::plural('Item', $headerCount) }}</span>
-                <a href="{{ route('show-cart') }}">View Cart</a>
-            </div>
+                                <div class="shopping-item">
+                                    <div class="dropdown-cart-header">
+                                        <span>{{ $headerCount }}
+                                            {{ \Illuminate\Support\Str::plural('Item', $headerCount) }}</span>
+                                        <a href="{{ route('show-cart') }}">View Cart</a>
+                                    </div>
 
-            <ul class="shopping-list">
-                @forelse ($headerItems as $item)
-                    <li>
-                        <form action="{{ route('cart.remove', $item['product']) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="remove border-0 bg-transparent p-0" title="Remove this item">
-                                <i class="lni lni-close"></i>
-                            </button>
-                        </form>
-                        <div class="cart-img-head">
-                            <a class="cart-img" href="{{ route('show-cart') }}">
-                                <img src="{{ asset($item['product']->image) }}" alt="{{ $item['product']->name }}">
-                            </a>
+                                    <ul class="shopping-list">
+                                        @forelse ($headerItems as $item)
+                                            <li>
+                                                <form action="{{ route('cart.remove', $item['product']) }}" method="POST">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="remove border-0 bg-transparent p-0"
+                                                        title="Remove this item">
+                                                        <i class="lni lni-close"></i>
+                                                    </button>
+                                                </form>
+                                                <div class="cart-img-head">
+                                                    <a class="cart-img" href="{{ route('show-cart') }}">
+                                                        <img src="{{ asset('storage/' . $item['product']->image) }}"
+                                                            alt="{{ $item['product']->name }}" style="object-fit:contain;">
+                                                    </a>
+                                                </div>
+                                                <div class="content">
+                                                    <h4><a href="{{ route('show-cart') }}">{{ $item['product']->name }}</a>
+                                                    </h4>
+                                                    <p class="quantity">{{ $item['quantity'] }}x -
+                                                        <span
+                                                            class="amount">৳{{ number_format($item['subtotal'], 2) }}</span>
+                                                    </p>
+                                                </div>
+                                            </li>
+                                        @empty
+                                            <li class="text-center">Your cart is empty.</li>
+                                        @endforelse
+                                    </ul>
+
+                                    @if ($headerItems->isNotEmpty())
+                                        <div class="bottom">
+                                            <div class="total">
+                                                <span>Total</span>
+                                                <span class="total-amount">৳{{ number_format($headerTotal, 2) }}</span>
+                                            </div>
+                                            <div class="button">
+                                                <a href="{{ route('checkout') }}" class="btn animate">Checkout</a>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+
+                            @once
+                                <style>
+                                    .header-cart {
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 12px;
+                                    }
+
+                                    .header-cart-amount {
+                                        font-weight: 700;
+                                        font-size: 14px;
+                                        white-space: nowrap;
+                                    }
+
+                                    .header-cart.is-open .shopping-item {
+                                        opacity: 1 !important;
+                                        visibility: visible !important;
+                                        z-index: 999;
+                                    }
+                                </style>
+
+                                <script>
+                                    document.addEventListener('DOMContentLoaded', function () {
+                                        const key = 'openCart';
+                                        const carts = document.querySelectorAll('.header-cart');
+
+                                        function setOpen(cart, open) {
+                                            cart.classList.toggle('is-open', open);
+                                            cart.querySelector('.header-cart-toggle').setAttribute('aria-expanded', open);
+                                        }
+
+                                        carts.forEach(function (cart) {
+                                            cart.querySelector('.header-cart-toggle').addEventListener('click', function (event) {
+                                                event.preventDefault();
+                                                setOpen(cart, !cart.classList.contains('is-open'));
+                                            });
+                                        });
+
+                                        document.addEventListener('click', function (event) {
+                                            carts.forEach(function (cart) {
+                                                if (!cart.contains(event.target)) setOpen(cart, false);
+                                            });
+                                        });
+
+                                        // Remember an "Add to Cart" click, then open the cart on the next page load.
+                                        document.addEventListener('submit', function (event) {
+                                            if ((event.target.getAttribute('action') || '').includes('/cart/add/')) {
+                                                try { sessionStorage.setItem(key, '1'); } catch (e) { }
+                                            }
+                                        });
+
+                                        try {
+                                            if (sessionStorage.getItem(key)) {
+                                                sessionStorage.removeItem(key);
+                                                carts.forEach(cart => setOpen(cart, true));
+                                            }
+                                        } catch (e) { }
+                                    });
+                                </script>
+                            @endonce
                         </div>
-                        <div class="content">
-                            <h4><a href="{{ route('show-cart') }}">{{ $item['product']->name }}</a></h4>
-                            <p class="quantity">{{ $item['quantity'] }}x -
-                                <span class="amount">${{ number_format($item['subtotal'], 2) }}</span>
-                            </p>
-                        </div>
-                    </li>
-                @empty
-                    <li class="text-center">Your cart is empty.</li>
-                @endforelse
-            </ul>
-
-            @if ($headerItems->isNotEmpty())
-                <div class="bottom">
-                    <div class="total">
-                        <span>Total</span>
-                        <span class="total-amount">${{ number_format($headerTotal, 2) }}</span>
-                    </div>
-                    <div class="button">
-                        <a href="{{ route('checkout') }}" class="btn animate">Checkout</a>
-                    </div>
-                </div>
-            @endif
-        </div>
-    </div>
-</div>
                     </div>
                 </div>
             </div>

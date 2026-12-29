@@ -49,7 +49,7 @@
                         <ul class="useful-links">
                             <li><a href="{{ route('home.index') }}">Home</a></li>
                             <li><a href="{{ route('about') }}">About Us</a></li>
-                            <li><a href="#">Contact Us</a></li> 
+                            <li><a href="#">Contact Us</a></li>
                         </ul>
                     </div>
                 </div>
@@ -116,9 +116,22 @@
                             </h3>
                         </div>
                         @php
-                            $headerItems = collect($headerCart['items'] ?? []);
+                            // Read the cart from the session (same calculation as CartController@index)
+                            $sessionCart = session('cart', []); // [product_id => quantity]
+
+                            $headerItems = \App\Models\Product::whereIn('id', array_keys($sessionCart))
+                                ->get()
+                                ->map(function ($product) use ($sessionCart) {
+                                    $quantity = $sessionCart[$product->id];
+                                    $regular = $product->regular_price ?: $product->selling_price;
+                                    $subtotal = $regular * $quantity;
+                                    $discount = round($subtotal * 0.05, 2); // keep equal to DISCOUNT_RATE
+
+                                    return compact('product', 'quantity', 'subtotal', 'discount');
+                                });
+
                             $headerCount = $headerItems->sum('quantity');
-                            $headerTotal = $headerCart['total'] ?? 0;
+                            $headerTotal = $headerItems->sum('subtotal') - $headerItems->sum('discount');
                         @endphp
 
                         <div class="navbar-cart">
@@ -292,48 +305,47 @@
                     </div>
 
 
-                   <nav class="navbar navbar-expand-lg">
-    <button class="navbar-toggler mobile-menu-btn" type="button" data-bs-toggle="collapse"
-        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-        aria-expanded="false" aria-label="Toggle navigation">
-        <span class="toggler-icon"></span>
-        <span class="toggler-icon"></span>
-        <span class="toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
-        <ul id="nav" class="navbar-nav ms-auto">
-            <li class="nav-item">
-                <a href="{{ route('home.index') }}" @class(['active' => request()->routeIs('home.index')])>Home</a>
-            </li>
-            <li class="nav-item">
-                <a @class(['dd-menu collapsed', 'active' => request()->routeIs('about', 'faq', 'account.*')])
-                    href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#submenu-1-2"
-                    aria-controls="submenu-1-2" aria-expanded="false">Pages</a>
-                <ul class="sub-menu collapse" id="submenu-1-2">
-                    <li class="nav-item"><a href="{{ route('about') }}">About Us</a></li>
-                    <li class="nav-item"><a href="{{ route('faq') }}">FAQ</a></li>
-                    @auth('customer')
-                        <li class="nav-item"><a href="{{ route('account.dashboard') }}">My Account</a></li>
-                    @else
-                        <li class="nav-item"><a href="{{ route('account.login') }}">Sign In</a></li>
-                        <li class="nav-item"><a href="{{ route('account.register') }}">Register</a></li>
-                    @endauth
-                </ul>
-            </li>
-            <li class="nav-item">
-                <a @class(['dd-menu collapsed', 'active' => request()->routeIs('product-*', 'show-cart', 'checkout*')])
-                    href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#submenu-1-3"
-                    aria-controls="submenu-1-3" aria-expanded="false">Shop</a>
-                <ul class="sub-menu collapse" id="submenu-1-3">
-                    <li class="nav-item"><a href="{{ route('product-category') }}">All Products</a></li>
-                    <li class="nav-item"><a href="{{ route('show-cart') }}">Cart</a></li>
-                    <li class="nav-item"><a href="{{ route('checkout') }}">Checkout</a></li>
-                </ul>
-            </li>
-           
-        </ul>
-    </div>
-</nav>
+                    <nav class="navbar navbar-expand-lg">
+                        <button class="navbar-toggler mobile-menu-btn" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="toggler-icon"></span>
+                            <span class="toggler-icon"></span>
+                            <span class="toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+                            <ul id="nav" class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a href="{{ route('home.index') }}" @class(['active' => request()->routeIs('home.index')])>Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a @class(['dd-menu collapsed', 'active' => request()->routeIs('about', 'faq', 'account.*')])
+                                        href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#submenu-1-2"
+                                        aria-controls="submenu-1-2" aria-expanded="false">Pages</a>
+                                    <ul class="sub-menu collapse" id="submenu-1-2">
+                                        <li class="nav-item"><a href="{{ route('about') }}">About Us</a></li>
+                                        <li class="nav-item"><a href="{{ route('faq') }}">FAQ</a></li>
+                                        @auth('customer')
+                                            <li class="nav-item"><a href="{{ route('account.dashboard') }}">My Account</a></li>
+                                        @else
+                                            <li class="nav-item"><a href="{{ route('account.login') }}">Sign In</a></li>
+                                            <li class="nav-item"><a href="{{ route('account.register') }}">Register</a></li>
+                                        @endauth
+                                    </ul>
+                                </li>
+                                <li class="nav-item">
+                                    <a @class(['dd-menu collapsed', 'active' => request()->routeIs('product-*', 'show-cart', 'checkout*')])
+                                        href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#submenu-1-3"
+                                        aria-controls="submenu-1-3" aria-expanded="false">Shop</a>
+                                    <ul class="sub-menu collapse" id="submenu-1-3">
+                                        <li class="nav-item"><a href="{{ route('product-category') }}">All Products</a></li>
+                                        <li class="nav-item"><a href="{{ route('show-cart') }}">Cart</a></li>
+                                        <li class="nav-item"><a href="{{ route('checkout') }}">Checkout</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
 
                 </div>
             </div>

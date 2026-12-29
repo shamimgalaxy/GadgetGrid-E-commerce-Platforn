@@ -92,16 +92,18 @@
                         </div>
                         <div class="col-lg-3 col-md-6 col-12">
 
-                            <div class="single-footer f-link">
-                                <h3>Shop Departments</h3>
-                                <ul>
-                                    <li><a href="javascript:void(0)">Computers & Accessories</a></li>
-                                    <li><a href="javascript:void(0)">Smartphones & Tablets</a></li>
-                                    <li><a href="javascript:void(0)">TV, Video & Audio</a></li>
-                                    <li><a href="javascript:void(0)">Cameras, Photo & Video</a></li>
-                                    <li><a href="javascript:void(0)">Headphones</a></li>
-                                </ul>
-                            </div>
+                           <div class="single-footer f-link">
+    <h3>Shop Departments</h3>
+    <ul>
+        @forelse (\App\Models\Category::orderBy('id')->take(5)->get() as $category)
+            <li>
+                <a href="{{ route('product-category', ['category' => $category->id]) }}">{{ $category->name }}</a>
+            </li>
+        @empty
+            <li><a href="javascript:void(0)">No categories found</a></li>
+        @endforelse
+    </ul>
+</div>
 
                         </div>
                     </div>

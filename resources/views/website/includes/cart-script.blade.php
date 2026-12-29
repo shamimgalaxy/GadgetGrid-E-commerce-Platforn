@@ -1,5 +1,20 @@
 <style>
     .header-cart.is-open .shopping-item { opacity: 1; visibility: visible; transform: none; }
+
+    /* Popup after "Add to Cart": stays on screen wherever the page is scrolled */
+    .header-cart.is-toast .shopping-item {
+        position: fixed !important;
+        top: 20px !important;
+        right: 15px !important;
+        left: auto !important;
+        width: 300px;
+        max-width: calc(100vw - 30px);
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        z-index: 99999 !important;
+    }
+
+    .cart-added-note { color: #198754; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
 </style>
 
 <script>
@@ -42,14 +57,26 @@ document.addEventListener('submit', async function (e) {
 
         document.querySelectorAll('.header-cart').forEach(cart => {
             ['.total-items', '.header-cart-amount', '.shopping-item'].forEach(part => {
-                const target = cart.querySelector(part) || cart.parentElement.querySelector(part);
-                const source = fresh.querySelector(part) || fresh.parentElement.querySelector(part);
+                const target = cart.querySelector(part);
+                const source = fresh.querySelector(part);
                 if (target && source) target.innerHTML = source.innerHTML;
             });
 
-            cart.classList.add('is-open');
+            cart.querySelector('.shopping-item')
+                ?.insertAdjacentHTML('afterbegin', '<div class="cart-added-note">✓ Product added to cart</div>');
+
             clearTimeout(cart.closeTimer);
-            cart.closeTimer = setTimeout(() => cart.classList.remove('is-open'), 3000);
+            clearTimeout(cart.resetTimer);
+            cart.classList.add('is-toast', 'is-open');
+
+            cart.closeTimer = setTimeout(() => {
+                cart.classList.remove('is-open');
+                // wait for the fade out, then return the box to the header
+                cart.resetTimer = setTimeout(() => {
+                    cart.classList.remove('is-toast');
+                    cart.querySelector('.cart-added-note')?.remove();
+                }, 300);
+            }, 3000);
         });
     } catch (error) {
         location.reload();

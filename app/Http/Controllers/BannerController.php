@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Banner;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class BannerController extends Controller
 {
@@ -72,10 +72,7 @@ class BannerController extends Controller
         unset($data['image']);
 
         if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $name = $file->hashName();
-            $file->move(public_path('upload/banner-images'), $name);
-            $data['image'] = 'upload/banner-images/' . $name;
+            $data['image'] = 'storage/' . $request->file('image')->store('banner-images', 'public');
         }
 
         return $data;
@@ -84,8 +81,8 @@ class BannerController extends Controller
     private function deleteImage(Banner $banner): void
     {
         // Only remove uploaded files, never the template's own images
-        if ($banner->image && str_starts_with($banner->image, 'upload/')) {
-            File::delete(public_path($banner->image));
+        if ($banner->image && str_starts_with($banner->image, 'storage/')) {
+            Storage::disk('public')->delete(substr($banner->image, strlen('storage/')));
         }
     }
 }

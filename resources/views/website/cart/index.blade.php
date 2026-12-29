@@ -101,7 +101,7 @@
           <div class="cart-single-list">
             <div class="row align-items-center">
               <div class="col-lg-1 col-md-1 col-12">
-                <img src="{{ asset($item['product']->image) }}" alt="{{ $item['product']->name }}">
+                <img src="{{ asset('storage/' . $item['product']->image) }}" alt="{{ $item['product']->name }}">
               </div>
               <div class="col-lg-4 col-md-3 col-12">
                 <h5 class="product-name">{{ $item['product']->name }}</h5>
@@ -126,10 +126,10 @@
                 </form>
               </div>
               <div class="col-lg-2 col-md-2 col-12">
-                <p>${{ number_format($item['subtotal'], 2) }}</p>
+                <p>৳{{ number_format($item['subtotal'], 2) }}</p>
               </div>
               <div class="col-lg-2 col-md-2 col-12">
-                <p>{{ $item['discount'] > 0 ? '$' . number_format($item['discount'], 2) : '—' }}</p>
+                <p>৳{{ $item['discount'] > 0 ? number_format($item['discount'], 2) : '—' }}</p>
               </div>
               <div class="col-lg-1 col-md-2 col-12">
                 <form action="{{ route('cart.remove', $item['product']) }}" method="POST">
